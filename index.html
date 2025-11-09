@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Caravan Journey - A cozy trading adventure game">
+    <title>Caravan Journey</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <h1>Caravan Journey</h1>
+                <div class="loading-spinner"></div>
+                <p>Loading your adventure...</p>
+            </div>
+        </div>
+        
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen">
+            <div class="title-content fade-in">
+                <h1 class="game-title">Caravan Journey</h1>
+                <p class="game-subtitle">A Cozy Trading Adventure</p>
+                
+                <div class="title-menu">
+                    <button id="new-game-btn" class="title-btn primary">New Journey</button>
+                    <button id="load-game-btn" class="title-btn">Continue Journey</button>
+                    <button id="settings-btn" class="title-btn">Settings</button>
+                    <button id="credits-btn" class="title-btn">Credits</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Game View -->
+        <div id="game-view" class="screen">
+            <!-- HUD (Heads-Up Display) -->
+            <header id="game-hud">
+                <div class="hud-left">
+                    <span class="hud-item" id="day-display">Day 1</span>
+                    <span class="hud-item" id="distance-display">Distance: 0km</span>
+                    <span class="hud-item" id="gold-display">Gold: 1000</span>
+                </div>
+                <div class="hud-center">
+                    <span class="hud-region" id="region-display">Western Valleys</span>
+                </div>
+                <div class="hud-right">
+                    <span class="hud-item" id="travelers-display">Travelers: 0/2</span>
+                    <span class="hud-item" id="food-display">Food: 30 days</span>
+                    <span class="hud-item" id="morale-display">Morale: 100%</span>
+                </div>
+            </header>
+            
+            <!-- Main Content Area -->
+            <main id="main-content">
+                <!-- Dialog/Encounter Box -->
+                <section id="dialog-box" class="dialog-container">
+                    <div class="dialog-header">
+                        <h2 id="dialog-title">Welcome</h2>
+                    </div>
+                    <div class="dialog-content">
+                        <p id="dialog-text">Loading...</p>
+                    </div>
+                </section>
+                
+                <!-- Choice Buttons -->
+                <section id="choice-menu" class="choice-container">
+                    <!-- Choices will be dynamically added here -->
+                </section>
+                
+                <!-- Quick Menu Bar -->
+                <div id="quick-menu" class="quick-menu">
+                    <button class="quick-btn" id="caravan-btn" title="Caravan (C)">
+                        <span class="btn-icon">🚐</span>
+                        <span class="btn-label">Caravan</span>
+                    </button>
+                    <button class="quick-btn" id="inventory-btn" title="Inventory (I)">
+                        <span class="btn-icon">🎒</span>
+                        <span class="btn-label">Inventory</span>
+                    </button>
+                    <button class="quick-btn" id="map-btn" title="Map (M)">
+                        <span class="btn-icon">🗺️</span>
+                        <span class="btn-label">Map</span>
+                    </button>
+                    <button class="quick-btn" id="rest-btn" title="Rest (R)">
+                        <span class="btn-icon">⛺</span>
+                        <span class="btn-label">Rest</span>
+                    </button>
+                    <button class="quick-btn" id="menu-btn" title="Menu (ESC)">
+                        <span class="btn-icon">☰</span>
+                        <span class="btn-label">Menu</span>
+                    </button>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Menu Screens (hidden by default) -->
+        <div id="menu-screens">
+            <!-- Caravan Menu -->
+            <div id="caravan-menu" class="menu-panel">
+                <div class="menu-header">
+                    <h2>Your Caravan</h2>
+                    <button class="close-btn" data-close="caravan-menu">✕</button>
+                </div>
+                <div class="menu-content">
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" data-tab="wagons">Wagons</button>
+                        <button class="tab-btn" data-tab="travelers">Travelers</button>
+                    </div>
+                    <div class="tab-content" id="wagons-tab">
+                        <div id="wagons-list"></div>
+                        <button id="build-wagon-btn" class="action-btn">Build New Wagon</button>
+                    </div>
+                    <div class="tab-content hidden" id="travelers-tab">
+                        <div id="travelers-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inventory Menu -->
+            <div id="inventory-menu" class="menu-panel">
+                <div class="menu-header">
+                    <h2>Inventory</h2>
+                    <button class="close-btn" data-close="inventory-menu">✕</button>
+                </div>
+                <div class="menu-content">
+                    <div class="inventory-filter">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="weapons">Weapons</button>
+                        <button class="filter-btn" data-filter="armor">Armor</button>
+                        <button class="filter-btn" data-filter="magical">Magical</button>
+                        <button class="filter-btn" data-filter="tradeGoods">Trade</button>
+                        <button class="filter-btn" data-filter="consumables">Consumables</button>
+                    </div>
+                    <div id="inventory-grid"></div>
+                    <div class="inventory-stats">
+                        <span id="weight-display">Weight: 0/100</span>
+                        <span id="value-display">Total Value: 0g</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Menu -->
+            <div id="map-menu" class="menu-panel">
+                <div class="menu-header">
+                    <h2>Journey Map</h2>
+                    <button class="close-btn" data-close="map-menu">✕</button>
+                </div>
+                <div class="menu-content">
+                    <div id="map-display"></div>
+                    <div id="region-info"></div>
+                </div>
+            </div>
+            
+            <!-- Settings Menu -->
+            <div id="settings-menu" class="menu-panel">
+                <div class="menu-header">
+                    <h2>Settings</h2>
+                    <button class="close-btn" data-close="settings-menu">✕</button>
+                </div>
+                <div class="menu-content">
+                    <div class="settings-section">
+                        <h3>Difficulty</h3>
+                        <select id="difficulty-select">
+                            <option value="relaxed">Relaxed</option>
+                            <option value="balanced" selected>Balanced</option>
+                            <option value="challenging">Challenging</option>
+                        </select>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Text Speed</h3>
+                        <select id="text-speed-select">
+                            <option value="slow">Slow</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="fast">Fast</option>
+                        </select>
+                    </div>
+                    <div class="settings-section">
+                        <h3>Auto-Save</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="autosave-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <button id="save-settings-btn" class="action-btn">Save Settings</button>
+                </div>
+            </div>
+            
+            <!-- Save/Load Menu -->
+            <div id="save-load-menu" class="menu-panel">
+                <div class="menu-header">
+                    <h2 id="save-load-title">Save Game</h2>
+                    <button class="close-btn" data-close="save-load-menu">✕</button>
+                </div>
+                <div class="menu-content">
+                    <div id="save-slots"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay for modal dialogs -->
+        <div id="overlay"></div>
+        
+        <!-- Notification Container -->
+        <div id="notification-container"></div>
+    </div>
+    
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/caravan.js"></script>
+    <script src="js/travelers.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/encounters.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/trading.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

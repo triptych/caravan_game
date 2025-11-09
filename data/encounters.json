@@ -1,0 +1,396 @@
+[
+  {
+    "id": "lone_scholar",
+    "type": "social",
+    "title": "Lone Scholar",
+    "description": "A young scholar stands by the roadside, waving at your caravan. Their robes are dusty and their pack looks heavy. 'Greetings, travelers! I seek passage eastward. I can offer payment or my services as a scribe and translator.'",
+    "region": "western-valleys",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Invite them to join (requires 1 wagon space)",
+        "requirements": { "slots": 1 },
+        "outcomes": {
+          "success": {
+            "message": "The scholar smiles gratefully and climbs aboard. 'You won't regret this! I promise to earn my keep.'",
+            "effects": {
+              "addTraveler": {
+                "type": "scholar",
+                "name": "Elena",
+                "story": "A bright young researcher seeking ancient knowledge"
+              },
+              "reputation": 5
+            }
+          }
+        }
+      },
+      {
+        "text": "Offer paid passage (gain 50 gold)",
+        "outcomes": {
+          "success": {
+            "message": "The scholar hands you a small pouch of coins. 'Fair enough. Thank you for the ride.'",
+            "effects": {
+              "gold": 50,
+              "reputation": 2
+            }
+          }
+        }
+      },
+      {
+        "text": "Politely decline and continue",
+        "outcomes": {
+          "success": {
+            "message": "The scholar nods understandingly. 'Safe travels, friends.'",
+            "effects": {}
+          }
+        }
+      }
+    ],
+    "onceOnly": true
+  },
+  {
+    "id": "wandering_merchant",
+    "type": "opportunity",
+    "title": "Wandering Merchant",
+    "description": "A cheerful merchant with a colorful wagon flags you down. 'Greetings! Care to see my wares? I have rare goods from across the land!'",
+    "weight": 3,
+    "choices": [
+      {
+        "text": "Browse their goods",
+        "outcomes": {
+          "success": {
+            "message": "You find some interesting items for sale.",
+            "effects": {
+              "gold": -50,
+              "addItem": {
+                "id": "health_potion",
+                "quantity": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "text": "Ask for travel advice",
+        "outcomes": {
+          "success": {
+            "message": "The merchant shares valuable information about the road ahead. 'Watch out for bandits near the mountain pass!'",
+            "effects": {
+              "reputation": 1
+            }
+          }
+        }
+      },
+      {
+        "text": "Continue on your way",
+        "outcomes": {
+          "success": {
+            "message": "You thank the merchant and continue your journey.",
+            "effects": {}
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bandits_ambush",
+    "type": "danger",
+    "title": "Bandit Ambush!",
+    "description": "A group of bandits emerges from the trees, blocking your path. 'Your gold or your life!' their leader shouts.",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Stand and fight!",
+        "outcomes": {
+          "success": {
+            "message": "You prepare for battle...",
+            "effects": {
+              "combat": {
+                "description": "The bandits attack!",
+                "enemies": [
+                  { "name": "Bandit Leader", "power": 25 },
+                  { "name": "Bandit", "power": 15 },
+                  { "name": "Bandit", "power": 15 }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "text": "Pay them off (costs 200 gold)",
+        "requirements": { "gold": 200 },
+        "outcomes": {
+          "success": {
+            "message": "The bandits take your gold and let you pass. 'Smart choice,' the leader grins.",
+            "effects": {
+              "gold": -200,
+              "morale": -5
+            }
+          }
+        }
+      },
+      {
+        "text": "Attempt to flee",
+        "outcomes": {
+          "success": {
+            "message": "You crack the reins and try to outrun them...",
+            "effects": {
+              "attemptFlee": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "helpful_guard",
+    "type": "social",
+    "title": "Road Guard",
+    "description": "A well-armed warrior approaches your caravan. 'I'm seeking employment as a caravan guard. The roads aren't safe these days, and I can help protect you.'",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Hire them (requires 1 wagon space)",
+        "requirements": { "slots": 1 },
+        "outcomes": {
+          "success": {
+            "message": "The guard nods and joins your caravan. 'You won't regret this.'",
+            "effects": {
+              "addTraveler": {
+                "type": "guard",
+                "name": "Roland",
+                "story": "A veteran warrior seeking purpose"
+              }
+            }
+          }
+        }
+      },
+      {
+        "text": "Decline politely",
+        "outcomes": {
+          "success": {
+            "message": "The guard understands and wishes you safe travels.",
+            "effects": {}
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "found_supplies",
+    "type": "opportunity",
+    "title": "Abandoned Supplies",
+    "description": "You discover a cache of supplies by the roadside, seemingly abandoned. The crates contain food and materials.",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Take the supplies",
+        "outcomes": {
+          "success": {
+            "message": "You load the supplies onto your wagon. A fortunate find!",
+            "effects": {
+              "food": 10,
+              "wood": 5,
+              "morale": 5
+            }
+          }
+        }
+      },
+      {
+        "text": "Leave them (someone may need them)",
+        "outcomes": {
+          "success": {
+            "message": "You decide to leave the supplies for whoever lost them. It feels like the right thing to do.",
+            "effects": {
+              "reputation": 3,
+              "morale": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "storm_warning",
+    "type": "environmental",
+    "title": "Storm Clouds Gather",
+    "description": "Dark clouds roll in from the horizon. A storm is approaching fast. You spot an old barn nearby that could offer shelter.",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Seek shelter in the barn",
+        "outcomes": {
+          "success": {
+            "message": "You wait out the storm in relative comfort. Time passes, but everyone is safe and dry.",
+            "effects": {
+              "food": -2,
+              "morale": 5
+            }
+          }
+        }
+      },
+      {
+        "text": "Push through the storm",
+        "outcomes": {
+          "success": {
+            "message": "You brave the storm. It's miserable, but you make good time. The wagons take some damage from the harsh conditions.",
+            "effects": {
+              "morale": -10
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "friendly_caravan",
+    "type": "social",
+    "title": "Fellow Travelers",
+    "description": "Another caravan traveling in the opposite direction stops to greet you. 'Well met, fellow travelers! Care to trade news and goods?'",
+    "weight": 3,
+    "choices": [
+      {
+        "text": "Trade goods",
+        "outcomes": {
+          "success": {
+            "message": "You exchange goods with the other caravan. Both parties benefit from the trade.",
+            "effects": {
+              "gold": 50,
+              "reputation": 2
+            }
+          }
+        }
+      },
+      {
+        "text": "Share stories",
+        "outcomes": {
+          "success": {
+            "message": "You spend time sharing tales of your journeys. The camaraderie lifts everyone's spirits.",
+            "effects": {
+              "morale": 10,
+              "reputation": 1
+            }
+          }
+        }
+      },
+      {
+        "text": "Continue on your way",
+        "outcomes": {
+          "success": {
+            "message": "You exchange brief pleasantries and continue your respective journeys.",
+            "effects": {}
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "merchant_opportunity",
+    "type": "opportunity",
+    "title": "Profitable Opportunity",
+    "description": "A wealthy merchant approaches with an offer. 'I need someone to deliver these valuable goods to the next city. I'll pay handsomely - 300 gold!'",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Accept the delivery job",
+        "outcomes": {
+          "success": {
+            "message": "You accept the job and load the goods. The merchant thanks you and promises payment on delivery.",
+            "effects": {
+              "gold": 300,
+              "reputation": 5
+            }
+          }
+        }
+      },
+      {
+        "text": "Decline the offer",
+        "outcomes": {
+          "success": {
+            "message": "You politely decline. The merchant understands and wishes you well.",
+            "effects": {}
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "scenic_view",
+    "type": "environmental",
+    "title": "Breathtaking Vista",
+    "description": "You crest a hill and are greeted by a stunning view of the valley below. The beauty of the landscape lifts everyone's spirits.",
+    "weight": 2,
+    "choices": [
+      {
+        "text": "Take a moment to enjoy the view",
+        "outcomes": {
+          "success": {
+            "message": "Your caravan stops to appreciate the scenery. The peaceful moment rejuvenates everyone.",
+            "effects": {
+              "morale": 15
+            }
+          }
+        }
+      },
+      {
+        "text": "Keep moving",
+        "outcomes": {
+          "success": {
+            "message": "You admire the view briefly as you pass, but keep your schedule.",
+            "effects": {
+              "morale": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "village_festival",
+    "type": "social",
+    "title": "Village Festival",
+    "description": "You arrive at a small village in the midst of a harvest festival. The locals invite you to join the celebrations!",
+    "region": "western-valleys",
+    "weight": 1,
+    "choices": [
+      {
+        "text": "Join the festivities",
+        "outcomes": {
+          "success": {
+            "message": "You spend a joyous evening with the villagers. The celebration costs some coin but the memories are priceless.",
+            "effects": {
+              "gold": -50,
+              "food": 5,
+              "morale": 20,
+              "reputation": 5
+            }
+          }
+        }
+      },
+      {
+        "text": "Trade with the villagers",
+        "outcomes": {
+          "success": {
+            "message": "You engage in some profitable trading during the festival.",
+            "effects": {
+              "gold": 100,
+              "reputation": 3
+            }
+          }
+        }
+      },
+      {
+        "text": "Rest for the night and move on",
+        "outcomes": {
+          "success": {
+            "message": "You get a good night's rest before continuing your journey.",
+            "effects": {
+              "morale": 10
+            }
+          }
+        }
+      }
+    ]
+  }
+]

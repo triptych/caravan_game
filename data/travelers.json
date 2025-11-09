@@ -1,0 +1,80 @@
+[
+  {
+    "type": "merchant",
+    "names": ["Marcus", "Lydia", "Faruk", "Mei"],
+    "descriptions": [
+      "A shrewd trader with an eye for value",
+      "An experienced merchant from the capital",
+      "A friendly shopkeeper seeking new markets"
+    ],
+    "skills": {
+      "primary": "trading",
+      "secondary": ["appraisal", "negotiation"]
+    }
+  },
+  {
+    "type": "guard",
+    "names": ["Roland", "Katrin", "Darius", "Yuki"],
+    "descriptions": [
+      "A veteran soldier seeking honest work",
+      "A disciplined warrior with a code of honor",
+      "A former city guard looking for adventure"
+    ],
+    "skills": {
+      "primary": "combat",
+      "secondary": ["intimidation", "tactics"]
+    }
+  },
+  {
+    "type": "healer",
+    "names": ["Elena", "Thomas", "Amara", "Finn"],
+    "descriptions": [
+      "A kind soul dedicated to helping others",
+      "A traveling physician with extensive knowledge",
+      "An herbalist who knows ancient remedies"
+    ],
+    "skills": {
+      "primary": "healing",
+      "secondary": ["medicine", "herbalism"]
+    }
+  },
+  {
+    "type": "scout",
+    "names": ["Swift", "Aria", "Hawk", "River"],
+    "descriptions": [
+      "A keen-eyed pathfinder",
+      "An experienced wilderness guide",
+      "A tracker who knows every road"
+    ],
+    "skills": {
+      "primary": "exploration",
+      "secondary": ["tracking", "survival"]
+    }
+  },
+  {
+    "type": "cook",
+    "names": ["Pierre", "Mama Rosa", "Chen", "Ingrid"],
+    "descriptions": [
+      "A culinary artist on the road",
+      "A warm-hearted chef who feeds body and soul",
+      "A master of turning simple ingredients into feasts"
+    ],
+    "skills": {
+      "primary": "cooking",
+      "secondary": ["morale", "preservation"]
+    }
+  },
+  {
+    "type": "scholar",
+    "names": ["Aldric", "Sage", "Miriam", "Kenji"],
+    "descriptions": [
+      "A learned individual seeking knowledge",
+      "A researcher documenting the journey",
+      "A wise traveler with many stories"
+    ],
+    "skills": {
+      "primary": "knowledge",
+      "secondary": ["lore", "languages"]
+    }
+  }
+]

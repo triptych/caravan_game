@@ -1,0 +1,408 @@
+/* ============================================
+   CARAVAN JOURNEY - RESPONSIVE CSS
+   Mobile-First Responsive Design
+   ============================================ */
+
+/* ============================================
+   BASE (MOBILE FIRST) - 0-639px
+   Styles are already mobile-friendly in main.css
+   ============================================ */
+
+/* ============================================
+   TABLET - 640px and up
+   ============================================ */
+
+@media (min-width: 640px) {
+  /* Typography adjustments */
+  .game-title {
+    font-size: 4rem;
+  }
+  
+  /* HUD improvements */
+  #game-hud {
+    flex-wrap: nowrap;
+  }
+  
+  .hud-left, .hud-center, .hud-right {
+    flex-wrap: nowrap;
+  }
+  
+  /* Dialog box sizing */
+  .dialog-container {
+    min-height: 250px;
+  }
+  
+  /* Quick menu spacing */
+  .quick-menu {
+    gap: var(--spacing-md);
+  }
+  
+  .quick-btn {
+    min-width: 100px;
+    padding: var(--spacing-md);
+  }
+  
+  /* Menu panels */
+  .menu-panel {
+    max-width: 700px;
+  }
+  
+  /* Inventory grid */
+  #inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  
+  /* Traveler stats */
+  .traveler-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================
+   DESKTOP - 1024px and up
+   ============================================ */
+
+@media (min-width: 1024px) {
+  /* Game view layout */
+  #game-view {
+    padding: var(--spacing-xl);
+  }
+  
+  /* HUD larger spacing */
+  #game-hud {
+    padding: var(--spacing-lg);
+  }
+  
+  .hud-item {
+    font-size: var(--font-size-base);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .hud-region {
+    font-size: var(--font-size-2xl);
+  }
+  
+  /* Dialog improvements */
+  .dialog-container {
+    min-height: 300px;
+    padding: var(--spacing-2xl);
+  }
+  
+  .dialog-content {
+    font-size: var(--font-size-xl);
+  }
+  
+  /* Choice buttons */
+  .choice-btn {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+  }
+  
+  /* Menu panels */
+  .menu-panel {
+    max-width: 900px;
+  }
+  
+  /* Inventory grid */
+  #inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  /* Traveler cards - side by side layout */
+  .traveler-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Wagon features */
+  .wagon-features {
+    gap: var(--spacing-lg);
+  }
+  
+  /* Save slots */
+  .save-slot-info {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================
+   LARGE DESKTOP - 1280px and up
+   ============================================ */
+
+@media (min-width: 1280px) {
+  /* Main content with sidebar */
+  #main-content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--spacing-xl);
+  }
+  
+  #main-content > section {
+    grid-column: 1;
+  }
+  
+  /* Could add a persistent sidebar here if desired */
+  
+  /* Menu panels can be larger */
+  .menu-panel {
+    max-width: 1000px;
+    max-height: 85vh;
+  }
+  
+  /* Inventory grid more columns */
+  #inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+/* ============================================
+   MOBILE SPECIFIC - max 639px
+   ============================================ */
+
+@media (max-width: 639px) {
+  /* Reduce padding on small screens */
+  #game-view {
+    padding: var(--spacing-sm);
+  }
+  
+  #game-hud {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+  
+  .hud-item {
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-xs);
+  }
+  
+  .hud-region {
+    font-size: var(--font-size-lg);
+  }
+  
+  /* Stack HUD items */
+  .hud-left, .hud-center, .hud-right {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    align-items: flex-start;
+  }
+  
+  .hud-center {
+    align-items: center;
+  }
+  
+  .hud-right {
+    align-items: flex-end;
+  }
+  
+  /* Compact dialog */
+  .dialog-container {
+    padding: var(--spacing-md);
+    min-height: 150px;
+  }
+  
+  .dialog-content {
+    font-size: var(--font-size-base);
+  }
+  
+  /* Smaller title */
+  .game-title {
+    font-size: 2.5rem;
+  }
+  
+  .game-subtitle {
+    font-size: var(--font-size-base);
+  }
+  
+  /* Quick menu - icons only on very small screens */
+  .quick-btn {
+    min-width: 60px;
+    padding: var(--spacing-xs);
+  }
+  
+  .btn-label {
+    display: none;
+  }
+  
+  .btn-icon {
+    font-size: var(--font-size-xl);
+  }
+  
+  /* Choice buttons more compact */
+  .choice-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+  
+  /* Menu panels fullscreen on mobile */
+  .menu-panel {
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  /* Single column inventory */
+  #inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--spacing-sm);
+  }
+  
+  /* Compact traveler cards */
+  .traveler-card {
+    padding: var(--spacing-md);
+  }
+  
+  .traveler-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  /* Single column filter */
+  .inventory-filter {
+    justify-content: center;
+  }
+  
+  .filter-btn {
+    flex: 1;
+    min-width: 0;
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+  }
+  
+  /* Tab navigation scrollable */
+  .tab-navigation {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Notification position */
+  #notification-container {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    left: var(--spacing-sm);
+  }
+  
+  .notification {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+/* ============================================
+   LANDSCAPE ORIENTATION ON MOBILE
+   ============================================ */
+
+@media (max-width: 900px) and (orientation: landscape) {
+  /* Adjust for landscape phones/tablets */
+  #game-view {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+  
+  .dialog-container {
+    min-height: auto;
+  }
+  
+  #game-hud {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ============================================
+   TOUCH DEVICE IMPROVEMENTS
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .choice-btn {
+    min-height: 60px;
+  }
+  
+  .quick-btn {
+    min-height: 60px;
+    min-width: 60px;
+  }
+  
+  /* Remove hover effects that don't work on touch */
+  .hover-lift:hover,
+  .hover-glow:hover,
+  .hover-scale:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  /* Add active states instead */
+  button:active {
+    transform: scale(0.95);
+  }
+  
+  .choice-btn:active,
+  .quick-btn:active {
+    background: var(--color-primary-light);
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  /* Hide interactive elements */
+  .quick-menu,
+  .close-btn,
+  button,
+  #notification-container {
+    display: none !important;
+  }
+  
+  /* Show only main content */
+  #game-view {
+    display: block;
+    padding: 0;
+  }
+  
+  .dialog-container {
+    border: 1px solid #000;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+  
+  /* Ensure readable colors */
+  body {
+    background: white;
+    color: black;
+  }
+}
+
+/* ============================================
+   HIGH CONTRAST MODE
+   ============================================ */
+
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: #000000;
+    --color-text-primary: #000000;
+    --color-text-secondary: #333333;
+    --color-background: #FFFFFF;
+  }
+  
+  button {
+    border-width: 3px;
+  }
+  
+  .dialog-container,
+  .card {
+    border-width: 3px;
+  }
+}
+
+/* ============================================
+   DARK MODE SUPPORT (if implemented)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  /* Could add dark mode variables here */
+  /* For now, the cozy theme is intentionally light */
+}

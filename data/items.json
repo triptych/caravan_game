@@ -1,0 +1,127 @@
+[
+  {
+    "id": "iron_sword",
+    "name": "Iron Sword",
+    "category": "weapons",
+    "rarity": "common",
+    "value": 50,
+    "weight": 3,
+    "description": "A reliable weapon for any warrior",
+    "properties": {
+      "damage": 10
+    }
+  },
+  {
+    "id": "steel_sword",
+    "name": "Steel Sword",
+    "category": "weapons",
+    "rarity": "uncommon",
+    "value": 150,
+    "weight": 3,
+    "description": "A well-crafted blade",
+    "properties": {
+      "damage": 20
+    }
+  },
+  {
+    "id": "leather_vest",
+    "name": "Leather Vest",
+    "category": "armor",
+    "rarity": "common",
+    "value": 30,
+    "weight": 2,
+    "description": "Simple but effective protection",
+    "properties": {
+      "defense": 5
+    }
+  },
+  {
+    "id": "chain_mail",
+    "name": "Chain Mail",
+    "category": "armor",
+    "rarity": "uncommon",
+    "value": 120,
+    "weight": 5,
+    "description": "Sturdy metal armor",
+    "properties": {
+      "defense": 15
+    }
+  },
+  {
+    "id": "health_potion",
+    "name": "Health Potion",
+    "category": "consumables",
+    "rarity": "common",
+    "value": 25,
+    "weight": 0.5,
+    "stackable": true,
+    "description": "Restores health when consumed",
+    "properties": {
+      "healAmount": 50
+    }
+  },
+  {
+    "id": "food_rations",
+    "name": "Food Rations",
+    "category": "consumables",
+    "rarity": "common",
+    "value": 5,
+    "weight": 1,
+    "stackable": true,
+    "description": "Basic travel provisions",
+    "properties": {
+      "foodValue": 3
+    }
+  },
+  {
+    "id": "spices",
+    "name": "Exotic Spices",
+    "category": "tradeGoods",
+    "rarity": "uncommon",
+    "value": 100,
+    "weight": 1,
+    "stackable": true,
+    "description": "Fragrant spices from distant lands",
+    "properties": {
+      "perishable": false
+    }
+  },
+  {
+    "id": "silk",
+    "name": "Fine Silk",
+    "category": "tradeGoods",
+    "rarity": "rare",
+    "value": 200,
+    "weight": 1,
+    "stackable": true,
+    "description": "Luxurious fabric highly prized by nobles",
+    "properties": {
+      "perishable": false
+    }
+  },
+  {
+    "id": "gemstones",
+    "name": "Precious Gemstones",
+    "category": "tradeGoods",
+    "rarity": "rare",
+    "value": 300,
+    "weight": 0.5,
+    "stackable": true,
+    "description": "Sparkling jewels of great value",
+    "properties": {
+      "perishable": false
+    }
+  },
+  {
+    "id": "lucky_charm",
+    "name": "Lucky Charm",
+    "category": "magical",
+    "rarity": "uncommon",
+    "value": 150,
+    "weight": 0.5,
+    "description": "A mysterious trinket that brings good fortune",
+    "properties": {
+      "luckBonus": 0.1
+    }
+  }
+]

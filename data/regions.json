@@ -1,0 +1,72 @@
+[
+  {
+    "id": "western-valleys",
+    "name": "Western Valleys",
+    "description": "Rolling farmlands and peaceful villages mark the beginning of your journey.",
+    "distanceRange": [0, 200],
+    "difficulty": "easy",
+    "climate": "temperate",
+    "settlements": ["Starting Town", "Millbrook", "Riverside"],
+    "features": ["Fertile farmland", "Friendly locals", "Safe roads"],
+    "tradeGoods": {
+      "abundant": ["consumables", "tradeGoods"],
+      "scarce": ["weapons", "magical"]
+    }
+  },
+  {
+    "id": "merchant-cities",
+    "name": "Merchant Cities",
+    "description": "Bustling trade centers where commerce thrives and opportunities abound.",
+    "distanceRange": [200, 400],
+    "difficulty": "moderate",
+    "climate": "temperate",
+    "settlements": ["Goldport", "Trade Square", "Merchant's Rest"],
+    "features": ["Active markets", "Diverse population", "Cultural exchange"],
+    "tradeGoods": {
+      "abundant": ["weapons", "armor", "tradeGoods"],
+      "scarce": ["consumables"]
+    }
+  },
+  {
+    "id": "central-plains",
+    "name": "Central Plains",
+    "description": "Wide open roads stretch before you, with caravans traveling in all directions.",
+    "distanceRange": [400, 600],
+    "difficulty": "easy",
+    "climate": "temperate",
+    "settlements": ["Crossroads Inn", "Plainview", "Waystation"],
+    "features": ["Open roads", "Caravan culture", "Trading posts"],
+    "tradeGoods": {
+      "abundant": ["consumables"],
+      "scarce": ["magical", "armor"]
+    }
+  },
+  {
+    "id": "mountain-pass",
+    "name": "Mountain Pass",
+    "description": "Treacherous mountain roads test the strength of your caravan.",
+    "distanceRange": [600, 750],
+    "difficulty": "challenging",
+    "climate": "cold",
+    "settlements": ["High Haven", "Stone Bridge"],
+    "features": ["Harsh conditions", "Mining towns", "Breathtaking views"],
+    "tradeGoods": {
+      "abundant": ["weapons", "armor"],
+      "scarce": ["consumables", "tradeGoods"]
+    }
+  },
+  {
+    "id": "eastern-highlands",
+    "name": "Eastern Highlands",
+    "description": "Ancient ruins and mystical energies mark the final stretch of your journey.",
+    "distanceRange": [750, 1000],
+    "difficulty": "moderate",
+    "climate": "temperate",
+    "settlements": ["Highcrest", "Eastern Gate", "Journey's End"],
+    "features": ["Ancient ruins", "Magical atmosphere", "Scholarly pursuits"],
+    "tradeGoods": {
+      "abundant": ["magical", "tradeGoods"],
+      "scarce": ["weapons"]
+    }
+  }
+]

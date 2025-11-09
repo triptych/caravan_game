@@ -1,0 +1,55 @@
+[
+  {
+    "id": "basic",
+    "name": "Basic Wagon",
+    "description": "Simple but reliable transportation",
+    "slots": 2,
+    "storage": 100,
+    "cost": 0,
+    "bonuses": {}
+  },
+  {
+    "id": "living",
+    "name": "Living Wagon",
+    "description": "Comfortable housing on wheels",
+    "slots": 3,
+    "storage": 80,
+    "cost": 500,
+    "bonuses": {
+      "morale": 10
+    }
+  },
+  {
+    "id": "merchant",
+    "name": "Merchant Wagon",
+    "description": "Built for commerce and trade",
+    "slots": 2,
+    "storage": 150,
+    "cost": 600,
+    "bonuses": {
+      "tradeBonus": 0.1
+    }
+  },
+  {
+    "id": "armory",
+    "name": "Armory Wagon",
+    "description": "Secure storage for weapons and armor",
+    "slots": 2,
+    "storage": 120,
+    "cost": 700,
+    "bonuses": {
+      "combatBonus": 0.1
+    }
+  },
+  {
+    "id": "workshop",
+    "name": "Workshop Wagon",
+    "description": "Allows crafting and repairs on the road",
+    "slots": 1,
+    "storage": 60,
+    "cost": 800,
+    "bonuses": {
+      "repairBonus": 0.2
+    }
+  }
+]

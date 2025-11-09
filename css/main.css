@@ -264,10 +264,12 @@ input:focus, select:focus, textarea:focus {
   left: 0;
   justify-content: center;
   align-items: center;
+  z-index: var(--z-base);
 }
 
 .screen.active {
   display: flex;
+  z-index: var(--z-fixed);
 }
 
 /* ============================================
@@ -398,12 +400,17 @@ input:focus, select:focus, textarea:focus {
    ============================================ */
 
 .dialog-container {
+  display: none;
   background: var(--color-surface);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--spacing-xl);
   box-shadow: var(--shadow-lg);
   min-height: 200px;
+}
+
+.dialog-container.active {
+  display: block;
 }
 
 .dialog-header {

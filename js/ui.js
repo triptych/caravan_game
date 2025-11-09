@@ -39,6 +39,7 @@ function updateHUD() {
 // ============================================
 
 function showDialog(title, description, choices) {
+  const dialogBox = document.getElementById('dialog-box');
   const dialogTitle = document.getElementById('dialog-title');
   const dialogText = document.getElementById('dialog-text');
   const choiceMenu = document.getElementById('choice-menu');
@@ -72,8 +73,17 @@ function showDialog(title, description, choices) {
     choiceMenu.appendChild(button);
   });
   
+  // Show the dialog box
+  dialogBox.classList.add('active');
+  
   // Store current encounter
   currentEncounter = { title, description, choices };
+}
+
+function hideDialog() {
+  const dialogBox = document.getElementById('dialog-box');
+  dialogBox.classList.remove('active');
+  currentEncounter = null;
 }
 
 function formatRequirements(requirements) {

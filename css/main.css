@@ -358,15 +358,33 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--spacing-md);
 }
 
-.hud-left, .hud-center, .hud-right {
+.hud-left, .hud-right {
   display: flex;
   gap: var(--spacing-md);
   align-items: center;
   flex-wrap: wrap;
+  flex: 1;
+}
+
+.hud-center {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.hud-left {
+  justify-content: flex-start;
+}
+
+.hud-right {
+  justify-content: flex-end;
 }
 
 .hud-item {

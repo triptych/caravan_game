@@ -172,37 +172,22 @@ Are you ready to begin?`,
 // ============================================
 
 function showGameMenu() {
-  const menuChoices = [
-    { text: 'Save Game', action: showSaveMenu },
-    { text: 'Settings', action: () => showMenu('settings-menu') },
-    { text: 'Return to Title', action: confirmReturnToTitle }
-  ];
+  showMenu('game-menu');
   
-  // Create menu dialog
-  const choicesHtml = menuChoices.map((choice, index) => 
-    `<button class="choice-btn" data-action="${index}">${choice.text}</button>`
-  ).join('');
+  // Set up button actions
+  document.getElementById('game-menu-save')?.addEventListener('click', () => {
+    hideMenu('game-menu');
+    showSaveMenu();
+  });
   
-  const menuDialog = {
-    title: 'Game Menu',
-    description: 'What would you like to do?',
-    choices: menuChoices.map(c => ({
-      text: c.text,
-      outcomes: { success: { message: '', effects: {} } }
-    }))
-  };
+  document.getElementById('game-menu-settings')?.addEventListener('click', () => {
+    hideMenu('game-menu');
+    showMenu('settings-menu');
+  });
   
-  // Custom handling for menu
-  showDialog(menuDialog.title, menuDialog.description, menuDialog.choices);
-  
-  // Override choice buttons with custom actions
-  const choiceButtons = document.querySelectorAll('.choice-btn');
-  choiceButtons.forEach((btn, index) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      hideAllMenus();
-      menuChoices[index].action();
-    });
+  document.getElementById('game-menu-title')?.addEventListener('click', () => {
+    hideMenu('game-menu');
+    confirmReturnToTitle();
   });
 }
 

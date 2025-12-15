@@ -580,6 +580,26 @@
 }
 
 /* ============================================
+   MENU ACTIONS (for game menu buttons)
+   ============================================ */
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.menu-actions .action-btn {
+  text-align: left;
+}
+
+.menu-actions .action-btn::before {
+  content: '→ ';
+  margin-right: var(--spacing-sm);
+}
+
+/* ============================================
    INVENTORY STATS
    ============================================ */
 

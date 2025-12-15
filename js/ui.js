@@ -123,6 +123,9 @@ function showMenu(menuId) {
   const overlay = document.getElementById('overlay');
   
   if (menu) {
+    // Hide any active dialog first (fixes overlapping issue)
+    hideDialog();
+    
     menu.classList.add('active');
     overlay.classList.add('active');
     
@@ -151,6 +154,7 @@ function hideAllMenus() {
   document.querySelectorAll('.menu-panel').forEach(menu => {
     menu.classList.remove('active');
   });
+  hideDialog();
   document.getElementById('overlay').classList.remove('active');
 }
 
